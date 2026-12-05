@@ -1,0 +1,43 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="650" Height="470" MinWidth="510" MinHeight="370" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" FontFamily="Segoe UI" FontSize="14"
+        Background="{DynamicResource Canvas}" Foreground="{DynamicResource Ink}"
+        UseLayoutRounding="True">
+    <Border Background="{DynamicResource Canvas}">
+    <Grid Margin="22,17,22,18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel Margin="0,0,0,13">
+            <TextBlock Text="Choisir un dossier sur un appareil USB" FontSize="22" FontWeight="SemiBold" />
+            <TextBlock Text="Déverrouillez le téléphone, puis choisissez Transfert de fichiers / Android Auto dans les options USB."
+                       Style="{DynamicResource Hint}" TextWrapping="Wrap" Margin="0,4,0,0" />
+        </StackPanel>
+        <DockPanel Grid.Row="1" Margin="0,0,0,8">
+            <Button x:Name="ParentFolder" Content="_Retour" Style="{DynamicResource Action}" DockPanel.Dock="Left" Margin="0,0,9,0" />
+            <Button x:Name="Refresh" Content="_Actualiser" Style="{DynamicResource Action}" DockPanel.Dock="Right" Margin="9,0,0,0" />
+            <TextBlock x:Name="CurrentFolder" Text="Appareils USB" VerticalAlignment="Center" FontWeight="SemiBold"
+                       TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+        </DockPanel>
+        <TextBlock Grid.Row="2" x:Name="Message" Style="{DynamicResource Hint}" TextWrapping="Wrap" Margin="0,0,0,6" />
+        <ListBox Grid.Row="3" x:Name="Folders" DisplayMemberPath="Name" BorderBrush="{DynamicResource Line}"
+                 Background="{DynamicResource Paper}" Foreground="{DynamicResource Ink}" AutomationProperties.Name="Appareils ou dossiers USB">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem"><Setter Property="Padding" Value="10,7" /></Style>
+            </ListBox.ItemContainerStyle>
+        </ListBox>
+        <DockPanel Grid.Row="4" Margin="0,11,0,0">
+            <Button x:Name="OpenFolder" Content="_Ouvrir" Style="{DynamicResource Action}" DockPanel.Dock="Left" />
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Annuler" IsCancel="True" Margin="0,0,7,0" Style="{DynamicResource Action}" />
+                <Button x:Name="ChooseFolder" Content="_Sélectionner le dossier" Style="{DynamicResource Primary}" />
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+    </Border>
+</Window>
